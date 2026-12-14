@@ -1,0 +1,470 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Aether Card — Modern Membership free & Rewards";
+    var cardTiers = new[]
+    {
+        new { Name = "Essentials", Tagline = "Everyday rewards with zero annual fee", Apr = "18.99% – 26.99%", Fee = "$0", Highlight = false },
+        new { Name = "Reserve", Tagline = "Elevated travel, dining, and protection benefits", Apr = "19.99% – 27.99%", Fee = "$250", Highlight = true },
+        new { Name = "Black Metal", Tagline = "Concierge access, global lounges, and priority perks", Apr = "20.99% – 28.99%", Fee = "$695", Highlight = false }
+    };
+
+    var perks = new[]
+    {
+        new { Title = "Flexible Rewards Points", Description = "Earn points on everyday purchases and redeem for travel, statement credits, or gift partners." },
+        new { Title = "Purchase & Travel Shield", Description = "Built-in protection on eligible purchases, extended warranties, and trip delay coverage." },
+        new { Title = "Real-Time Spend Controls", Description = "Lock your card instantly, track categories live, and get alerts the moment a charge posts." }
+    };
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <style>
+            :root {
+                --bg: #f4f7fb;
+                --surface: #ffffff;
+                --ink: #0f1c2e;
+                --muted: #52637a;
+                --accent: #006fcf;
+                --accent-dark: #00529b;
+                --border: #dce4ef;
+                --card-dark: linear-gradient(135deg, #10243e 0%, #1d4ed8 100%);
+            }
+
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+                background: var(--bg);
+                color: var(--ink);
+                line-height: 1.55;
+            }
+
+            .container {
+                max-width: 1140px;
+                margin: 0 auto;
+                padding: 0 24px;
+            }
+
+            /* Header */
+            header {
+                background: var(--surface);
+                border-bottom: 1px solid var(--border);
+                position: sticky;
+                top: 0;
+                z-index: 10;
+            }
+
+            .nav {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                height: 72px;
+                gap: 16px;
+            }
+
+            .brand {
+                font-weight: 800;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                color: var(--accent);
+                text-decoration: none;
+                font-size: 1.05rem;
+            }
+
+            .nav-links {
+                display: flex;
+                gap: 24px;
+                list-style: none;
+            }
+
+            .nav-links a {
+                text-decoration: none;
+                color: var(--ink);
+                font-weight: 500;
+                font-size: 0.95rem;
+            }
+
+            .nav-links a:hover {
+                color: var(--accent);
+            }
+
+            .btn {
+                display: inline-block;
+                padding: 12px 20px;
+                border-radius: 8px;
+                font-weight: 600;
+                text-decoration: none;
+                border: none;
+                cursor: pointer;
+                font-size: 0.95rem;
+                transition: background 0.2s ease, transform 0.15s ease;
+            }
+
+            .btn-primary {
+                background: var(--accent);
+                color: #fff;
+            }
+
+            .btn-primary:hover {
+                background: var(--accent-dark);
+            }
+
+            .btn-outline {
+                background: transparent;
+                color: var(--accent);
+                border: 1px solid var(--accent);
+            }
+
+            .btn-outline:hover {
+                background: rgba(0, 111, 207, 0.06);
+            }
+
+            /* Hero */
+            .hero {
+                padding: 64px 0 48px;
+                display: grid;
+                grid-template-columns: 1.2fr 0.8fr;
+                gap: 40px;
+                align-items: center;
+            }
+
+            .eyebrow {
+                display: inline-block;
+                background: rgba(0, 111, 207, 0.1);
+                color: var(--accent);
+                font-weight: 700;
+                font-size: 0.8rem;
+                letter-spacing: 0.06em;
+                text-transform: uppercase;
+                padding: 6px 12px;
+                border-radius: 999px;
+                margin-bottom: 16px;
+            }
+
+            h1 {
+                font-size: clamp(2.1rem, 4vw, 3.2rem);
+                line-height: 1.15;
+                margin-bottom: 16px;
+            }
+
+            .hero p {
+                color: var(--muted);
+                font-size: 1.08rem;
+                margin-bottom: 24px;
+                max-width: 56ch;
+            }
+
+            .hero-actions {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            /* Card Visual */
+            .card-mockup {
+                background: var(--card-dark);
+                color: #fff;
+                border-radius: 18px;
+                padding: 28px;
+                min-height: 230px;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                box-shadow: 0 20px 40px rgba(15, 28, 46, 0.18);
+            }
+
+            .card-top {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                font-size: 0.85rem;
+                opacity: 0.9;
+            }
+
+            .chip {
+                width: 44px;
+                height: 32px;
+                border-radius: 6px;
+                background: linear-gradient(135deg, #f3d27a, #c7982e);
+            }
+
+            .card-number {
+                font-size: 1.25rem;
+                letter-spacing: 0.16em;
+                font-variant-numeric: tabular-nums;
+            }
+
+            .card-bottom {
+                display: flex;
+                justify-content: space-between;
+                font-size: 0.85rem;
+                text-transform: uppercase;
+                letter-spacing: 0.06em;
+            }
+
+            /* Sections */
+            section {
+                padding: 48px 0;
+            }
+
+            .section-header {
+                margin-bottom: 28px;
+            }
+
+            .section-header h2 {
+                font-size: 1.75rem;
+                margin-bottom: 8px;
+            }
+
+            .section-header p {
+                color: var(--muted);
+            }
+
+            .grid-3 {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 20px;
+            }
+
+            .panel {
+                background: var(--surface);
+                border: 1px solid var(--border);
+                border-radius: 14px;
+                padding: 24px;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                gap: 16px;
+            }
+
+            .panel.highlight {
+                border-color: var(--accent);
+                box-shadow: 0 10px 24px rgba(0, 111, 207, 0.08);
+            }
+
+            .meta-row {
+                display: flex;
+                justify-content: space-between;
+                font-size: 0.9rem;
+                color: var(--muted);
+                border-top: 1px solid var(--border);
+                padding-top: 12px;
+            }
+
+            .meta-row strong {
+                color: var(--ink);
+            }
+
+            /* Lead Form */
+            .lead-box {
+                background: var(--surface);
+                border: 1px solid var(--border);
+                border-radius: 16px;
+                padding: 28px;
+                display: grid;
+                grid-template-columns: 1fr 1fr auto;
+                gap: 14px;
+                align-items: end;
+            }
+
+            .field label {
+                display: block;
+                font-size: 0.85rem;
+                font-weight: 600;
+                margin-bottom: 6px;
+            }
+
+            .field input,
+            .field select {
+                width: 100%;
+                padding: 11px 12px;
+                border: 1px solid var(--border);
+                border-radius: 8px;
+                font-size: 0.95rem;
+                background: #fff;
+            }
+
+            .status-msg {
+                margin-top: 12px;
+                font-size: 0.92rem;
+                color: var(--accent-dark);
+                font-weight: 600;
+            }
+
+            footer {
+                border-top: 1px solid var(--border);
+                padding: 28px 0;
+                margin-top: 32px;
+                color: var(--muted);
+                font-size: 0.88rem;
+                display: flex;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            @@media (max-width: 860px) {
+                .hero,
+                .grid-3,
+                .lead-box {
+                    grid-template-columns: 1fr;
+                }
+
+                .nav-links {
+                    display: none;
+                }
+            }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container nav">
+            <a class="brand" href="#top">Aether Membership</a>
+            <ul class="nav-links">
+                <li><a href="#cards">Cards</a></li>
+                <li><a href="#benefits">Benefits</a></li>
+                <li><a href="#prequalify">Check Eligibility</a></li>
+            </ul>
+            <a class="btn btn-primary" href="#prequalify">Apply Now</a>
+        </div>
+    </header>
+
+    <main id="top">
+        <section class="hero">
+            <div class="container" style="padding:0;">
+                <span class="eyebrow">Sample Landing Page · Razor Syntax</span>
+                <h1>Membership built around flexible rewards and everyday protection.-A company by Bharath</h1>
+                <p>
+                    Compare card tiers, explore built-in travel and purchase protections, and check a sample eligibility preview without impacting a credit score.
+                </p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="#cards">Explore Cards</a>
+                    <a class="btn btn-outline" href="#benefits">See Member Benefits</a>
+                </div>
+            </div>
+
+            <div class="container" style="padding:0;">
+                <div class="card-mockup" aria-label="Sample membership card preview">
+                    <div class="card-top">
+                        <span>AETHER RESERVE</span>
+                        <span class="chip" aria-hidden="true"></span>
+                    </div>
+                    <div class="card-number">•••• •••••• 84029</div>
+                    <div class="card-bottom">
+                        <span>Member Since 2026</span>
+                        <span>Rewards Tier</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="cards">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Choose a Card Tier</h2>
+                    <p>Placeholder rates and fees for layout and Razor rendering demonstration.</p>
+                </div>
+
+                <div class="grid-3">
+                    @foreach (var tier in cardTiers)
+                    {
+                        <article class="panel @(tier.Highlight ? "highlight" : "")">
+                            <div>
+                                <h3>@tier.Name</h3>
+                                <p style="color: var(--muted); margin-top: 8px;">@tier.Tagline</p>
+                            </div>
+                            <div>
+                                <div class="meta-row">
+                                    <span>Annual Fee</span>
+                                    <strong>@tier.Fee</strong>
+                                </div>
+                                <div class="meta-row">
+                                    <span>Sample APR</span>
+                                    <strong>@tier.Apr</strong>
+                                </div>
+                            </div>
+                            <a class="btn @(tier.Highlight ? "btn-primary" : "btn-outline")" href="#prequalify">Select @tier.Name</a>
+                        </article>
+                    }
+                </div>
+            </div>
+        </section>
+
+        <section id="benefits">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Core Member Benefits</h2>
+                    <p>Standard advantages structured cleanly for scanning on desktop and mobile.</p>
+                </div>
+
+                <div class="grid-3">
+                    @foreach (var perk in perks)
+                    {
+                        <div class="panel">
+                            <h3>@perk.Title</h3>
+                            <p style="color: var(--muted);">@perk.Description</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </section>
+
+        <section id="prequalify">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Quick Eligibility Preview</h2>
+                    <p>Interactive client-side demo to test form state alongside Razor markup.</p>
+                </div>
+
+                <form id="previewForm" class="lead-box">
+                    <div class="field">
+                        <label for="fullName">Full Name</label>
+                        <input id="fullName" name="fullName" type="text" placeholder="Jordan Taylor" required />
+                    </div>
+                    <div class="field">
+                        <label for="cardChoice">Preferred Tier</label>
+                        <select id="cardChoice" name="cardChoice">
+                            @foreach (var tier in cardTiers)
+                            {
+                                <option value="@tier.Name">@tier.Name (@tier.Fee/yr)</option>
+                            }
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Preview Offer</button>
+                </form>
+                <p id="statusOutput" class="status-msg" role="status" aria-live="polite"></p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container" style="display:flex; justify-content:space-between; width:100%; flex-wrap:wrap; gap:12px;">
+            <span>Aether Membership Demo · Single-file <code>Index.cshtml</code></span>
+            <span>Sample UI template — replace placeholder copy and rates before production use.</span>
+        </div>
+    </footer>
+
+    @section Scripts {
+        <script>
+                document.getElementById("previewForm")?.addEventListener("submit", function (e) {
+                    e.preventDefault();
+                    const name = document.getElementById("fullName").value.trim() || "Applicant";
+                    const tier = document.getElementById("cardChoice").value;
+                    const output = document.getElementById("statusOutput");
+                    if (output) {
+                        output.textContent = `Demo preview ready for free ${name} — selected tier: ${tier}.`;
+                    }
+                });
+        </script>
+    }
+</body>
+</html>
